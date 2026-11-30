@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orvexia Yapı | Alüminyum Doğrama, PVC & Yapı Sistemleri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08080a;
+      --bg-surface: #111115;
+      --surface-hover: #191920;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent-red: #ef4444;
+      --accent-dark-red: #b91c1c;
+      --border-color: #27272a;
+      --focus-border: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-red); }
+
+    /* ================= KAYDIRMA HAREKETLERİ ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.from-left {
+      transform: translateX(-32px) scale(0.98);
+    }
+
+    .reveal.from-right {
+      transform: translateX(32px) scale(0.98);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    /* ================= ÜST MENÜ ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 8, 10, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: #000;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .nav-cta {
+      background: var(--accent-red);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-cta:hover { background: var(--accent-dark-red); transform: translateY(-1px); }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      padding: 72px 24px 56px;
+      background: radial-gradient(circle at top, rgba(239, 68, 68, 0.14) 0%, #111115 45%, var(--bg) 80%);
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-logo-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 22px;
+      border-radius: 20px;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      padding: 4px;
+      background: #121216;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), 0 0 24px rgba(239, 68, 68, 0.2);
+      transition: transform 0.35s ease;
+    }
+
+    .hero-logo-wrap:hover { transform: scale(1.04) rotate(-1deg); }
+
+    .hero-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #000;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f87171;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .hero-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--accent-red);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-red);
+    }
+
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(38px, 8vw, 62px);
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span { color: var(--accent-red); }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-main {
+      background: var(--accent-red);
+      color: #fff;
+      text-decoration: none;
+      padding: 15px 30px;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-main:hover {
+      background: var(--accent-dark-red);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.45);
+    }
+
+    .btn-sec {
+      background: transparent;
+      border: 2px solid var(--border-color);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 28px;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-sec:hover {
+      border-color: var(--accent-red);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ================= GÜVEN ŞERİDİ ================= */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .trust-item {
+      padding: 22px 16px;
+      text-align: center;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .trust-item:last-child { border-right: none; }
+
+    .trust-item strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 24px;
+      color: #fff;
+    }
+
+    .trust-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ================= BÖLÜM YAPISI ================= */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-header h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 36px;
+      text-transform: uppercase;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 12px;
+    }
+
+    .section-header h2::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 4px;
+      background: var(--accent-red);
+    }
+
+    /* ================= HİZMET SEKMELERİ ================= */
+    .services-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .tab-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 12px 22px;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .service-panel {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 36px;
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    .service-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .service-info h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .service-info p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .specs-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .spec-item {
+      background: var(--bg);
+      border-left: 3px solid var(--accent-red);
+      padding: 14px 16px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .spec-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .spec-value {
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .service-action {
+      background: var(--bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .service-action span {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .service-action .btn-panel {
+      display: block;
+      background: var(--accent-red);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: background 0.2s ease;
+    }
+
+    .service-action .btn-panel:hover { background: var(--accent-dark-red); }
+
+    /* ================= YAPTIĞIMIZ İŞLER (FOTOĞRAF GALERİSİ) ================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .gallery-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-red);
+    }
+
+    .gallery-photo {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #16161c;
+    }
+
+    .gallery-caption {
+      padding: 18px 20px;
+    }
+
+    .gallery-caption strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 19px;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .gallery-caption span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ================= KARTLAR ================= */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .card-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 28px;
+      border-radius: 8px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card-item:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-red);
+    }
+
+    .card-number {
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      color: var(--accent-red);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .card-item h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .card-item p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* ================= YATAY KAYDIRMA ================= */
+    .horizontal-cards {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .horizontal-cards::-webkit-scrollbar { display: none; }
+
+    .horizontal-card {
+      flex: 0 0 85%;
+      max-width: 390px;
+      scroll-snap-align: start;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 32px;
+      border-radius: 8px;
+    }
+
+    /* ================= YORUMLAR ================= */
+    .testimonials-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .testi-item {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-red);
+      padding: 22px 28px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .testi-item p {
+      font-style: italic;
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #e4e4e7;
+    }
+
+    .testi-author {
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* ================= RANDEVU FORMU ================= */
+    .form-container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 36px;
+      border-radius: 8px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 14px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--focus-border);
+    }
+
+    textarea.form-control { resize: vertical; min-height: 90px; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--accent-red);
+      color: #fff;
+      border: none;
+      padding: 18px;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-submit:hover { background: var(--accent-dark-red); }
+
+    /* ================= SSS ================= */
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      text-align: left;
+      color: #fff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 19px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-question::after {
+      content: "+";
+      color: var(--accent-red);
+      font-size: 24px;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.open .faq-question::after { transform: rotate(45deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, padding 0.3s ease;
+      padding: 0 24px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding-bottom: 20px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      text-align: center;
+      padding: 48px 24px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+
+    footer .brand-logo { margin: 0 auto 14px; }
+
+    footer strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    /* ================= SABİT WHATSAPP BUTONU ================= */
+    .wa-float-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.5);
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease;
+    }
+
+    .wa-float-btn:hover { transform: scale(1.05); }
+
+    @media (max-width: 768px) {
+      .service-grid, .form-row, .specs-list { grid-template-columns: 1fr; gap: 18px; }
+      .trust-strip { grid-template-columns: 1fr; }
+      .trust-item { border-right: none; border-bottom: 1px solid var(--border-color); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">
+      <img src="logo.png" alt="Orvexia Yapı Logo" class="brand-logo js-logo" />
+      <div class="brand-text">
+        <strong>ORVEXIA</strong>
+        <span>Yapı Sistemleri</span>
+      </div>
+    </a>
+    <a href="#randevu" class="nav-cta">Keşif Randevusu</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-logo-wrap">
+      <img src="logo.png" alt="Orvexia Yapı Amblem" class="js-logo" />
+    </div>
+    <div class="hero-badge">Çağdaş Mimari & Sağlam Mühendislik</div>
+    <h1>Mekanlarınıza Değer Katan <span>Yapı Çözümleri</span></h1>
+    <p>Alüminyum doğrama, PVC pencere & kapı, cam balkon, giyotin cam / panjur ve sineklik uygulamalarında ücretsiz keşif ve özenli montaj.</p>
+    <div class="hero-actions">
+      <a href="#randevu" class="btn-main">Ücretsiz Ölçü Al</a>
+      <a href="#hizmetlerimiz" class="btn-sec">Hizmetler</a>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-item">
+      <strong>Ücretsiz</strong>
+      <span>Yerinde Keşif</span>
+    </div>
+    <div class="trust-item">
+      <strong>1. Sınıf</strong>
+      <span>Malzeme & Profil</span>
+    </div>
+    <div class="trust-item">
+      <strong>Titiz</strong>
+      <span>Zamanında Montaj</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div id="hizmetlerimiz" class="reveal">
+      <div class="section-header">
+        <h2>Hizmetlerimiz</h2>
+      </div>
+
+      <div class="services-tabs">
+        <button class="tab-btn active" onclick="switchService(event, 't-alu')">Alüminyum Doğrama</button>
+        <button class="tab-btn" onclick="switchService(event, 't-pvc')">PVC Pencere</button>
+        <button class="tab-btn" onclick="switchService(event, 't-cam')">Cam Balkon</button>
+        <button class="tab-btn" onclick="switchService(event, 't-giyotin')">Giyotin & Panjur</button>
+        <button class="tab-btn" onclick="switchService(event, 't-sineklik')">Sineklik</button>
+      </div>
+
+      <div id="t-alu" class="service-panel active">
+        <div class="service-grid">
+          <div class="service-info">
+            <h3>Alüminyum Doğrama & Sürme Sistemleri</h3>
+            <p>Modern cephe ve geniş açıklıklara uyumlu, dayanıklı ve estetik alüminyum doğrama çözümleri.</p>
+            <ul class="specs-list">
+              <li class="spec-item"><span class="spec-label">Seri</span><span class="spec-value">Isı Yalıtımlı & Sürme</span></li>
+              <li class="spec-item"><span class="spec-label">Cam</span><span class="spec-value">Isıcam Konfor / Sinerji</span></li>
+              <li class="spec-item"><span class="spec-label">Renk</span><span class="spec-value">RAL & Ahşap Dokular</span></li>
+              <li class="spec-item"><span class="spec-label">Kullanım</span><span class="spec-value">Konut, Villa & İş Yeri</span></li>
+            </ul>
+          </div>
+          <div class="service-action">
+            <span>İhtiyacınıza Özel Çözüm</span>
+            <a href="#randevu" class="btn-panel" onclick="setServiceSelect('Alüminyum Doğrama')">Randevu Oluştur</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="t-pvc" class="service-panel">
+        <div class="service-grid">
+          <div class="service-info">
+            <h3>PVC Pencere & Kapı Sistemleri</h3>
+            <p>Isı ve ses yalıtımını artıran, sızdırmazlık contalı ve uzun ömürlü PVC doğrama uygulamaları.</p>
+            <ul class="specs-list">
+              <li class="spec-item"><span class="spec-label">Yapı</span><span class="spec-value">Çok Odacıklı Profil</span></li>
+              <li class="spec-item"><span class="spec-label">Yalıtım</span><span class="spec-value">Isı & Akustik Konfor</span></li>
+              <li class="spec-item"><span class="spec-label">Açılım</span><span class="spec-value">Tek & Çift Açılım</span></li>
+              <li class="spec-item"><span class="spec-label">Dayanıklılık</span><span class="spec-value">Dış Ortama Dirençli</span></li>
+            </ul>
+          </div>
+          <div class="service-action">
+            <span>İhtiyacınıza Özel Çözüm</span>
+            <a href="#randevu" class="btn-panel" onclick="setServiceSelect('PVC Pencere & Kapı')">Randevu Oluştur</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="t-cam" class="service-panel">
+        <div class="service-grid">
+          <div class="service-info">
+            <h3>Cam Balkon Sistemleri</h3>
+            <p>Balkonlarınızı her mevsim keyifle kullanabileceğiniz katlanır ve sürme cam balkon sistemleri.</p>
+            <ul class="specs-list">
+              <li class="spec-item"><span class="spec-label">Cam</span><span class="spec-value">Temperli Güvenli Cam</span></li>
+              <li class="spec-item"><span class="spec-label">Hareket</span><span class="spec-value">Akıcı Rulman Sistemi</span></li>
+              <li class="spec-item"><span class="spec-label">Koruma</span><span class="spec-value">Yağmur & Rüzgar Kesici</span></li>
+              <li class="spec-item"><span class="spec-label">Tasarım</span><span class="spec-value">Ferah Görünüm</span></li>
+            </ul>
+          </div>
+          <div class="service-action">
+            <span>İhtiyacınıza Özel Çözüm</span>
+            <a href="#randevu" class="btn-panel" onclick="setServiceSelect('Cam Balkon Sistemleri')">Randevu Oluştur</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="t-giyotin" class="service-panel">
+        <div class="service-grid">
+          <div class="service-info">
+            <h3>Giyotin Cam & Panjur Sistemleri</h3>
+            <p>Kafe, restoran, teras ve konutlara konfor katan motorlu giyotin cam ve panjur çözümleri.</p>
+            <ul class="specs-list">
+              <li class="spec-item"><span class="spec-label">Kontrol</span><span class="spec-value">Kumandalı & Butonlu</span></li>
+              <li class="spec-item"><span class="spec-label">Panjur</span><span class="spec-value">Motorlu / Manuel</span></li>
+              <li class="spec-item"><span class="spec-label">Mekan</span><span class="spec-value">Teras, Balkon & Vitrin</span></li>
+              <li class="spec-item"><span class="spec-label">Montaj</span><span class="spec-value">Ölçüye Özel Üretim</span></li>
+            </ul>
+          </div>
+          <div class="service-action">
+            <span>İhtiyacınıza Özel Çözüm</span>
+            <a href="#randevu" class="btn-panel" onclick="setServiceSelect('Giyotin Cam & Panjur')">Randevu Oluştur</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="t-sineklik" class="service-panel">
+        <div class="service-grid">
+          <div class="service-info">
+            <h3>Sineklik Sistemleri</h3>
+            <p>Pencere ve kapı tiplerine uygun, kullanımı pratik ve sağlam sineklik çözümleri.</p>
+            <ul class="specs-list">
+              <li class="spec-item"><span class="spec-label">Tipler</span><span class="spec-value">Pileli, Menteşeli & Sürme</span></li>
+              <li class="spec-item"><span class="spec-label">Uyum</span><span class="spec-value">PVC & Alüminyum Doğrama</span></li>
+              <li class="spec-item"><span class="spec-label">Kullanım</span><span class="spec-value">Kolay Aç-Kapa</span></li>
+              <li class="spec-item"><span class="spec-label">Teslimat</span><span class="spec-value">Hızlı Ölçü & Takım</span></li>
+            </ul>
+          </div>
+          <div class="service-action">
+            <span>İhtiyacınıza Özel Çözüm</span>
+            <a href="#randevu" class="btn-panel" onclick="setServiceSelect('Sineklik Sistemleri')">Randevu Oluştur</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YAPTIĞIMIZ İŞLER FOTOĞRAF GALERİSİ -->
+    <div class="reveal from-left" style="margin-top: 76px;">
+      <div class="section-header">
+        <h2>Yaptığımız İşler</h2>
+      </div>
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <img src="gorsel-1.jpg" data-file="gorsel-1.jpg" alt="Alüminyum Doğrama Uygulaması" class="gallery-photo js-auto-img" />
+          <div class="gallery-caption">
+            <strong>Alüminyum & Sürme</strong>
+            <span>Uygulama Fotoğrafı 01</span>
+          </div>
+        </article>
+        <article class="gallery-card">
+          <img src="gorsel-2.jpg" data-file="gorsel-2.jpg" alt="Cam Balkon Uygulaması" class="gallery-photo js-auto-img" />
+          <div class="gallery-caption">
+            <strong>Cam Balkon Sistemleri</strong>
+            <span>Uygulama Fotoğrafı 02</span>
+          </div>
+        </article>
+        <article class="gallery-card">
+          <img src="gorsel-3.jpg" data-file="gorsel-3.jpg" alt="PVC Pencere ve Panjur Uygulaması" class="gallery-photo js-auto-img" />
+          <div class="gallery-caption">
+            <strong>PVC, Panjur & Sineklik</strong>
+            <span>Uygulama Fotoğrafı 03</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="reveal from-right" style="margin-top: 76px;">
+      <div class="section-header">
+        <h2>Neden Orvexia Yapı?</h2>
+      </div>
+      <div class="grid-cards">
+        <div class="card-item">
+          <span class="card-number">01</span>
+          <h3>Birinci Sınıf Malzeme</h3>
+          <p>Sağlamlık ve uzun ömür için kaliteli profil, cam ve aksesuar seçimi.</p>
+        </div>
+        <div class="card-item">
+          <span class="card-number">02</span>
+          <h3>Kusursuz İşçilik</h3>
+          <p>Ölçüden montaja her aşamada özenli ve temiz uygulama.</p>
+        </div>
+        <div class="card-item">
+          <span class="card-number">03</span>
+          <h3>Zamanında Teslimat</h3>
+          <p>Planlanan takvimde, söz verilen sürede eksiksiz teslim.</p>
+        </div>
+        <div class="card-item">
+          <span class="card-number">04</span>
+          <h3>Şeffaf İletişim</h3>
+          <p>Net bilgilendirme, dürüst yaklaşım ve satış sonrası destek.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top: 76px;">
+      <div class="section-header">
+        <h2>Kurumsal Yapımız</h2>
+      </div>
+      <div class="horizontal-cards">
+        <div class="horizontal-card">
+          <span class="card-number">HAKKIMIZDA</span>
+          <h3>Orvexia Yapı</h3>
+          <p>Çağdaş mimari yaklaşımı sağlam mühendislik prensipleriyle birleştirerek estetik, işlevsel ve uzun ömürlü yaşam alanları üretmek için çalışıyoruz.</p>
+        </div>
+        <div class="horizontal-card">
+          <span class="card-number">MİSYONUMUZ</span>
+          <h3>Misyonumuz</h3>
+          <p>Her projede güvenilir, estetik ve yapı ömrünü uzatan uygulamalar sunmak; doğru malzeme ve uzman işçilikle memnuniyeti en üst seviyeye çıkarmak.</p>
+        </div>
+        <div class="horizontal-card">
+          <span class="card-number">VİZYONUMUZ</span>
+          <h3>Vizyonumuz</h3>
+          <p>Gelişen yapı teknolojilerini ve güncel tasarım trendlerini takip ederek bölgesinde ve sektörde güvenle tercih edilen öncü yapı markalarından biri olmak.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top: 76px;">
+      <div class="section-header">
+        <h2>Müşteri Yorumları</h2>
+      </div>
+      <div class="testimonials-list">
+        <div class="testi-item">
+          <p>"Balkonumuza cam balkon ve sineklik uygulaması yapıldı. Ölçü alımından montaja kadar çok düzenli ve temiz çalıştılar."</p>
+          <span class="testi-author">— Cam Balkon & Sineklik Müşterisi</span>
+        </div>
+        <div class="testi-item">
+          <p>"Alüminyum doğrama ve pencere işimizde hem ısı/ses yalıtımı hem de zamanında teslimat konusunda çok memnun kaldık."</p>
+          <span class="testi-author">— Doğrama & Pencere Müşterisi</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="randevu" class="reveal" style="margin-top: 76px;">
+      <div class="section-header">
+        <h2>Keşif Randevusu</h2>
+      </div>
+      <div class="form-container">
+        <form id="randevuForm">
+          <div class="form-group">
+            <label class="form-label" for="adSoyad">Ad Soyad</label>
+            <input type="text" id="adSoyad" class="form-control" placeholder="Adınız ve soyadınız" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="hizmet">Hizmet Seçimi</label>
+              <select id="hizmet" class="form-control" required>
+                <option value="">Seçiniz...</option>
+                <option value="Alüminyum Doğrama">Alüminyum Doğrama</option>
+                <option value="PVC Pencere & Kapı">PVC Pencere & Kapı</option>
+                <option value="Cam Balkon Sistemleri">Cam Balkon Sistemleri</option>
+                <option value="Giyotin Cam & Panjur">Giyotin Cam & Panjur</option>
+                <option value="Sineklik Sistemleri">Sineklik Sistemleri</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="olcu">Tahmini Ölçü / Adet</label>
+              <input type="text" id="olcu" class="form-control" placeholder="Örn: 2 pencere, 10 m²" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bolge">İlçe / Semt</label>
+            <input type="text" id="bolge" class="form-control" placeholder="Keşif yapılacak bölge" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="tarih">Tarih</label>
+              <input type="date" id="tarih" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="saat">Saat Aralığı</label>
+              <select id="saat" class="form-control" required>
+                <option value="">Seçiniz...</option>
+                <option value="09:00 - 12:00">09:00 - 12:00</option>
+                <option value="12:00 - 15:00">12:00 - 15:00</option>
+                <option value="15:00 - 18:00">15:00 - 18:00</option>
+                <option value="18:00 - 20:00">18:00 - 20:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="not">Not (Opsiyonel)</label>
+            <textarea id="not" class="form-control" placeholder="Renk, kat veya ek bilgi..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">WhatsApp ile Randevu Gönder</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top: 76px;">
+      <div class="section-header">
+        <h2>Sıkça Sorulan Sorular</h2>
+      </div>
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">Keşif ve ölçü alma hizmeti ücretli mi?</button>
+          <div class="faq-answer">
+            <p>Yerinde ölçü alma ve ön bilgilendirme desteği tamamen ücretsiz olarak sağlanmaktadır.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">Montaj süreci nasıl işliyor?</button>
+          <div class="faq-answer">
+            <p>Ölçü ve ürün seçiminin ardından üretim planlanır ve belirlenen günde montaj ekibi tarafından kurulum yapılır.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <img src="logo.png" alt="Orvexia Yapı" class="brand-logo js-logo" />
+    <strong>Hayallerinizi Birlikte İnşa Edelim</strong>
+    <p>© 2026 Orvexia Yapı. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <a class="wa-float-btn" href="https://wa.me/905015399269?text=Merhaba%20Orvexia%20Yap%C4%B1%2C%20ke%C5%9Fif%20ve%20fiyat%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+    WhatsApp
+  </a>
+
+  <script>
+    // Hem logo hem galeri görsellerini tüm klasör ihtimallerine karşı otomatik çözen sistem
+    (function fixAllAssetPaths() {
+      function bindFallback(elements, getFileName) {
+        elements.forEach((img) => {
+          const fileName = getFileName(img);
+          if (!fileName) return;
+
+          const candidates = [
+            fileName,
+            `./${fileName}`,
+            `orvexia-yapi/${fileName}`,
+            `/orvexia-yapi/${fileName}`,
+            `../${fileName}`,
+            `../orvexia-yapi/${fileName}`
+          ];
+
+          let index = 0;
+          img.onerror = function () {
+            index++;
+            if (index < candidates.length) {
+              img.src = candidates[index];
+            }
+          };
+
+          if (img.complete && img.naturalWidth === 0) {
+            img.onerror();
+          }
+        });
+      }
+
+      bindFallback(document.querySelectorAll(".js-logo"), () => "logo.png");
+      bindFallback(document.querySelectorAll(".js-auto-img"), (img) => img.dataset.file);
+    })();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Sayfayı kaydırdıkça hero logosuna hafif dinamik hareket
+    const heroLogo = document.querySelector(".hero-logo-wrap");
+    window.addEventListener("scroll", () => {
+      if (!heroLogo) return;
+      const offset = Math.min(window.scrollY * 0.12, 28);
+      heroLogo.style.transform = `translateY(${offset}px)`;
+    }, { passive: true });
+
+    function switchService(e, targetId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".service-panel").forEach(panel => panel.classList.remove("active"));
+      e.currentTarget.classList.add("active");
+      document.getElementById(targetId).classList.add("active");
+    }
+
+    function setServiceSelect(serviceName) {
+      const select = document.getElementById("hizmet");
+      if (select) select.value = serviceName;
+    }
+
+    function toggleFaq(element) {
+      element.parentElement.classList.toggle("open");
+    }
+
+    const WHATSAPP_NUMARA = "905015399269";
+
+    document.getElementById("randevuForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const adSoyad = document.getElementById("adSoyad").value.trim();
+      const hizmet = document.getElementById("hizmet").value;
+      const olcu = document.getElementById("olcu").value.trim();
+      const bolge = document.getElementById("bolge").value.trim();
+      const tarih = document.getElementById("tarih").value;
+      const saat = document.getElementById("saat").value;
+      const not = document.getElementById("not").value.trim();
+
+      const mesaj =
+        `Merhaba Orvexia Yapı, keşif randevusu talebim:\n` +
+        `• Ad Soyad: ${adSoyad}\n` +
+        `• Hizmet: ${hizmet}\n` +
+        (olcu ? `• Ölçü/Adet: ${olcu}\n` : "") +
+        `• Bölge: ${bolge}\n` +
+        `• Tarih / Saat: ${tarih} (${saat})` +
+        (not ? `\n• Not: ${not}` : "");
+
+      const wpUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMARA}&text=${encodeURIComponent(mesaj)}`;
+
+      // Mobil tarayıcı ve Spck önizlemesinde popup engeline takılmadan direkt açma
+      const link = document.createElement("a");
+      link.href = wpUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setTimeout(() => {
+        window.location.href = wpUrl;
+      }, 250);
+    });
+  </script>
+</body>
+</html>
