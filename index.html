@@ -807,6 +807,28 @@
     }
 
     .wa-float-btn:hover { transform: scale(1.05); }
+    .ig-float-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 84px;
+      background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 25px -5px rgba(221, 42, 123, 0.45);
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease;
+    }
+
+    .ig-float-btn:hover { transform: scale(1.05); }
 
     @media (max-width: 768px) {
       .service-grid, .form-row, .specs-list { grid-template-columns: 1fr; gap: 18px; }
@@ -1153,6 +1175,9 @@
     </div>
     <p>© 2026 Orvexia Yapı · İzmir · Tüm hakları saklıdır.</p>
   </footer>
+  <a class="ig-float-btn" href="https://www.instagram.com/orvexia.yapi/" target="_top" rel="noopener noreferrer">
+    Instagram
+  </a>
 
   <a class="wa-float-btn" href="https://wa.me/905015399269?text=Merhaba%20Orvexia%20Yap%C4%B1%2C%20ke%C5%9Fif%20ve%20fiyat%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
     WhatsApp
