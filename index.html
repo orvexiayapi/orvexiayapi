@@ -10,8 +10,6 @@
   <meta name="application-name" content="Orvexia Yapı" />
   <meta name="apple-mobile-web-app-title" content="Orvexia Yapı" />
 
-  <!-- GOOGLE_SEARCH_CONSOLE_VERIFICATION_TAG -->
-
   <meta property="og:site_name" content="Orvexia Yapı" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="tr_TR" />
@@ -64,6 +62,43 @@
         }
       ]
     }
+  </script>
+
+  <script>
+    /* ================= GLOBAL GÖRSEL YOLU & TÜRKÇE KARAKTER (NFC/NFD) ÇÖZÜCÜ ================= */
+    window.getAssetCandidates = function(fileName) {
+      if (!fileName) return [];
+      const nfc = fileName.normalize("NFC");
+      const nfd = fileName.normalize("NFD");
+      const rawVariants = Array.from(new Set([
+        fileName,
+        nfc,
+        nfd,
+        encodeURI(nfc),
+        encodeURI(nfd)
+      ]));
+
+      const allPaths = [];
+      rawVariants.forEach(v => {
+        allPaths.push(v);
+        allPaths.push("./" + v);
+      });
+      return Array.from(new Set(allPaths));
+    };
+
+    window.handleAssetError = function(img) {
+      const fileName = img.getAttribute("data-file") || img.getAttribute("src");
+      if (!fileName) return;
+      const candidates = window.getAssetCandidates(fileName);
+      let nextIdx = parseInt(img.getAttribute("data-try-idx") || "0", 10) + 1;
+
+      if (nextIdx < candidates.length) {
+        img.setAttribute("data-try-idx", String(nextIdx));
+        img.src = candidates[nextIdx];
+      } else {
+        img.onerror = null;
+      }
+    };
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -536,6 +571,7 @@
       padding: 5px 10px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
+      z-index: 2;
     }
 
     .service-card-body {
@@ -1358,7 +1394,7 @@
   <!-- ÜST MENÜ -->
   <header>
     <a href="#heroSection" class="brand">
-      <img src="logo.png" data-file="logo.png" alt="Orvexia Yapı Kurumsal Logo" class="brand-logo js-auto-img" />
+      <img src="logo.png" data-file="logo.png" alt="Orvexia Yapı Kurumsal Logo" class="brand-logo" onerror="window.handleAssetError(this)" />
       <div class="brand-text">
         <strong>ORVEXIA YAPI</strong>
         <span>Yapı & Cephe Sistemleri</span>
@@ -1382,7 +1418,7 @@
   <section class="hero" id="heroSection">
     <div class="hero-inner">
       <div class="hero-brand-box">
-        <img src="logo.png" data-file="logo.png" alt="Orvexia Yapı Amblem" class="js-auto-img" />
+        <img src="logo.png" data-file="logo.png" alt="Orvexia Yapı Amblem" onerror="window.handleAssetError(this)" />
         <div>
           <strong>ORVEXIA YAPI</strong>
           <span>Türkiye Geneli Proje, Montaj & Teknik Servis</span>
@@ -1435,7 +1471,7 @@
       <article class="service-card" id="hizmet-aluminyum">
         <div class="service-card-img-wrap">
           <span class="service-badge">Alüminyum Sistemleri</span>
-          <img src="alüminyum1.jpeg" data-file="alüminyum1.jpeg" alt="Alüminyum Doğrama ve Sürme Sistemleri" class="js-auto-img" loading="lazy" />
+          <img src="alüminyum1.jpeg" data-file="alüminyum1.jpeg" alt="Alüminyum Doğrama ve Sürme Sistemleri" onerror="window.handleAssetError(this)" />
         </div>
         <div class="service-card-body">
           <h3>Alüminyum Doğrama</h3>
@@ -1451,7 +1487,7 @@
       <article class="service-card" id="hizmet-pvc">
         <div class="service-card-img-wrap">
           <span class="service-badge">Pimapen & PVC</span>
-          <img src="pvc1.jpeg" data-file="pvc1.jpeg" alt="Pimapen ve PVC Doğrama Pencere Sistemleri" class="js-auto-img" loading="lazy" />
+          <img src="pvc1.jpeg" data-file="pvc1.jpeg" alt="Pimapen ve PVC Doğrama Pencere Sistemleri" onerror="window.handleAssetError(this)" />
         </div>
         <div class="service-card-body">
           <h3>Pimapen / PVC Doğrama</h3>
@@ -1467,7 +1503,7 @@
       <article class="service-card" id="hizmet-cambalkon">
         <div class="service-card-img-wrap">
           <span class="service-badge">Cam Balkon</span>
-          <img src="cam1.jpeg" data-file="cam1.jpeg" alt="Katlanır ve Sürme Cam Balkon Sistemleri" class="js-auto-img" loading="lazy" />
+          <img src="cam1.jpeg" data-file="cam1.jpeg" alt="Katlanır ve Sürme Cam Balkon Sistemleri" onerror="window.handleAssetError(this)" />
         </div>
         <div class="service-card-body">
           <h3>Cam Balkon Sistemleri</h3>
@@ -1483,7 +1519,7 @@
       <article class="service-card" id="hizmet-panjur">
         <div class="service-card-img-wrap">
           <span class="service-badge">Otomatik & Manuel Panjur</span>
-          <img src="panjur1.jpeg" data-file="panjur1.jpeg" alt="Motorlu ve Manuel Alüminyum Panjur Sistemleri" class="js-auto-img" loading="lazy" />
+          <img src="panjur1.jpeg" data-file="panjur1.jpeg" alt="Motorlu ve Manuel Alüminyum Panjur Sistemleri" onerror="window.handleAssetError(this)" />
         </div>
         <div class="service-card-body">
           <h3>Panjur Sistemleri</h3>
@@ -1499,7 +1535,7 @@
       <article class="service-card" id="hizmet-sineklik">
         <div class="service-card-img-wrap">
           <span class="service-badge">Pileli & Sürme Sineklik</span>
-          <img src="sineklik1.jpeg" data-file="sineklik1.jpeg" alt="Pileli, Sürme ve Menteşeli Sineklik Sistemleri" class="js-auto-img" loading="lazy" />
+          <img src="sineklik1.jpeg" data-file="sineklik1.jpeg" alt="Pileli, Sürme ve Menteşeli Sineklik Sistemleri" onerror="window.handleAssetError(this)" />
         </div>
         <div class="service-card-body">
           <h3>Sineklik Sistemleri</h3>
@@ -1785,7 +1821,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <img src="logo.png" data-file="logo.png" alt="Orvexia Yapı" class="brand-logo js-auto-img" />
+    <img src="logo.png" data-file="logo.png" alt="Orvexia Yapı" class="brand-logo" onerror="window.handleAssetError(this)" />
     <strong>ORVEXIA YAPI SİSTEMLERİ</strong>
 
     <div class="footer-seo-links">
@@ -1809,7 +1845,7 @@
   <!-- LIGHTBOX BÜYÜK FOTOĞRAF MODALI -->
   <div id="photoLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Proje Fotoğrafı Önizleme">
     <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Kapat">×</button>
-    <img id="lightboxImg" src="" alt="Proje Detay Görseli" />
+    <img id="lightboxImg" src="" alt="Proje Detay Görseli" onerror="window.handleAssetError(this)" />
     <div class="lightbox-caption">
       <h4 id="lightboxTitle"></h4>
       <p id="lightboxDesc"></p>
@@ -1835,66 +1871,6 @@
   <script>
     const WHATSAPP_NUMBER = "905015399269";
     const COMPANY_EMAIL = "info@orvexiayapi.com.tr";
-
-    /* ================= TÜM KLASÖR İHTİMALLERİNE KARŞI OTOMATİK GÖRSEL ÇÖZÜCÜ ================= */
-    function getPathCandidates(fileName) {
-      const encoded = encodeURI(fileName);
-      return [
-        fileName,
-        `./${fileName}`,
-        `orvexia-yapi/${fileName}`,
-        `./orvexia-yapi/${fileName}`,
-        `/orvexia-yapi/${fileName}`,
-        `../${fileName}`,
-        encoded,
-        `orvexia-yapi/${encoded}`
-      ];
-    }
-
-    function resolveImgElement(img, fileName) {
-      if (!fileName) return;
-      const candidates = getPathCandidates(fileName);
-      let idx = 0;
-
-      img.onerror = function () {
-        idx++;
-        if (idx < candidates.length) {
-          img.src = candidates[idx];
-        }
-      };
-
-      if (img.complete && img.naturalWidth === 0) {
-        img.onerror();
-      }
-    }
-
-    function fixAllAssetPaths(root = document) {
-      root.querySelectorAll(".js-auto-img").forEach((img) => {
-        const fileName = img.dataset.file || img.getAttribute("src");
-        resolveImgElement(img, fileName);
-      });
-    }
-
-    // Sabit/Parallax arka plan görselini (backround.png) tüm klasör ihtimallerinde test edip yükle
-    (function resolveFixedBackground() {
-      const bgLayer = document.getElementById("fixedBgLayer");
-      if (!bgLayer) return;
-      const candidates = getPathCandidates("backround.png");
-      let idx = 0;
-
-      function tryNext() {
-        if (idx >= candidates.length) return;
-        const path = candidates[idx++];
-        const tester = new Image();
-        tester.onload = function () {
-          bgLayer.style.backgroundImage = `url('${path}')`;
-        };
-        tester.onerror = tryNext;
-        tester.src = path;
-      }
-
-      tryNext();
-    })();
 
     /* ================= HAFİF DERİNLİK (PARALLAX) KAYDIRMA EFEKTİ ================= */
     (function initParallaxBackground() {
@@ -2047,7 +2023,7 @@
       grid.innerHTML = data.items.map((item, idx) => `
         <article class="project-item" onclick="openLightbox(${idx})">
           <div class="project-item-img">
-            <img src="${item.file}" data-file="${item.file}" alt="${item.name}" class="js-auto-img" loading="lazy" />
+            <img src="${item.file}" data-file="${item.file}" data-try-idx="0" alt="${item.name}" onerror="window.handleAssetError(this)" />
             <span class="zoom-hint">Büyüt</span>
           </div>
           <div class="project-item-info">
@@ -2056,8 +2032,6 @@
           </div>
         </article>
       `).join("");
-
-      fixAllAssetPaths(grid);
     }
 
     function openCategoryGallery(categoryKey) {
@@ -2072,8 +2046,9 @@
       const item = items[index];
 
       const lbImg = document.getElementById("lightboxImg");
+      lbImg.setAttribute("data-file", item.file);
+      lbImg.setAttribute("data-try-idx", "0");
       lbImg.src = item.file;
-      resolveImgElement(lbImg, item.file);
 
       document.getElementById("lightboxTitle").textContent = item.name;
       document.getElementById("lightboxDesc").textContent = item.desc;
@@ -2257,8 +2232,7 @@
 
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-    // Sayfa yüklenince hem mevcut görselleri hem galeriyi otomatik yol çözücüyle başlat
-    fixAllAssetPaths(document);
+    // Sayfa yüklenince galeriyi başlat
     renderGallery("aluminyum");
   </script>
 </body>
